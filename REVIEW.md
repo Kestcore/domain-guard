@@ -1,8 +1,7 @@
-# domain-guard: independent security review (2026-10-14), findings and fix log
+# domain-guard: security review (2026-10-14), findings and fix log
 
 Every fix has a test in `tests/test_security_review.py` that fails without the fix. The mutation run
-(`tools/mutate.py`) removes or weakens each fix in turn; all of these mutants are killed. Decisions from the
-coordinator: forensic reports are always dropped (not configurable); the 10k-message cap applies only to the
+(`tools/mutate.py`) removes or weakens each fix in turn; all of these mutants are killed. Design decisions: forensic reports are always dropped (not configurable); the 10k-message cap applies only to the
 hosted plan.
 
 ## Findings

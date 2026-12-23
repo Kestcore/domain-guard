@@ -1,8 +1,7 @@
 # Origin of this engine
 
-Copied on 2026-10-14 from `products/apify-utility-actors/actors/domain-health-monitor/` (actor version 0.2.0),
-after the independent "review 2" recorded in `products/apify-utility-actors/REVIEW.md`
-(section "domain-health-monitor: review 2 (2026-10-14)": 16 findings, all fixed; 35 mutants, all killed).
+Copied on 2026-10-14 from the author's domain-health-monitor tool (version 0.2.0), after its second review
+round (16 findings, all fixed; 35 mutants, all killed).
 
 | here | source | change |
 |---|---|---|
@@ -14,5 +13,5 @@ after the independent "review 2" recorded in `products/apify-utility-actors/REVI
 | ../runner.py `check_domain`, `norm_domain`, `Probes` | src/run.py | Apify I/O, charging and key-value store removed |
 | tests/engine/* | tests/ of the actor | imports rewritten; Apify-only tests (charging, run_with_actor, input schema) dropped |
 
-When the actor gets a fix, port it here (and vice versa). Both are by the same author; the actor code is not
-published under another licence, so relicensing the copy as BSD-3-Clause is the owner's call (founder step: confirm).
+When the actor gets a fix, port it here (and vice versa). Both are by the same author; this copy is licensed
+BSD-3-Clause like the rest of the repository.

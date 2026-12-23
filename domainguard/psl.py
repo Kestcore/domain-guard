@@ -1,6 +1,6 @@
 """Organizational domain (RFC 7489 section 3.2) from the bundled Public Suffix List
 (data/public_suffix_list.dat, MPL-2.0, version line inside the file; ICANN and private sections both used,
-as DMARC implementations commonly do). Refresh: tools/update_psl.sh (founder/maintainer step)."""
+as DMARC implementations commonly do). Refresh: tools/update_psl.sh (maintainer step)."""
 from __future__ import annotations
 
 from functools import lru_cache

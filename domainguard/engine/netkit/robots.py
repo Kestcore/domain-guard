@@ -64,7 +64,7 @@ class Robots:
 
 
 def _agent_token(value: str) -> str:
-    """'UtilityActorsBot/1.0 (+https://...)' -> 'utilityactorsbot'. RFC 9309 matches the product token only
+    """'DomainGuard/1.0 (+https://...)' -> 'domainguard'. RFC 9309 matches the product token only
     (letters, '_' and '-'), case-insensitively; '*' stays '*'."""
     m = re.match(r"\s*(\*|[A-Za-z_-]+)", value)
     return m.group(1).lower() if m else value.strip().lower()

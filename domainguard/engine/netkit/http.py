@@ -20,8 +20,8 @@ from . import robots as robotslib
 from .errors import UtilError, redact_url
 from .limits import MAX_FETCH_BYTES, MAX_REDIRECTS, MAX_REQUESTS_PER_RUN
 
-AGENT_TOKEN = "UtilityActorsBot"   # robots.txt product token. FOUNDER: rename before publishing if you like (README too).
-INFO_URL = "https://apify.com/store"  # FOUNDER: replace with your Store profile URL after publishing.
+AGENT_TOKEN = "DomainGuard"   # robots.txt product token
+INFO_URL = "https://github.com/Kestcore/domain-guard"
 RETRY_STATUSES = (429, 503)
 MAX_RETRY_AFTER = 30.0
 

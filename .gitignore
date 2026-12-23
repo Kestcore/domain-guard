@@ -3,3 +3,5 @@
 domainguard.toml
 __pycache__/
 dmarc-inbox/
+build/
+*.egg-info/

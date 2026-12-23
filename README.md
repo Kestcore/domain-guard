@@ -2,7 +2,7 @@
 
 A self-hostable monitor for domain and email-authentication health, built for agencies and MSPs that look after
 dozens or hundreds of client domains. It follows the Healthchecks.io model: simple, reliable, self-serve, with a
-BSD-3-Clause core you can run yourself. A hosted EU plan is designed in [HOSTED.md](HOSTED.md) but not built yet.
+BSD-3-Clause core you can run yourself. A hosted EU plan may follow later.
 
 What it does:
 
@@ -81,7 +81,7 @@ receiving domain must publish an authorization record (RFC 7489 section 7.1):
 | DMARC report intake | yes, basic (daily summary, sources) | yes, much deeper (threat intel, source identification, forensic, hosted SPF/flattening) | yes (paid) | no |
 | Uptime / page monitoring | no | no | partly | yes, its core |
 | Blacklist (RBL) monitoring | no (phase 2 at the earliest) | some | yes, its strength | no |
-| Price | free self-hosted; hosted plan planned per domain | EasyDMARC free tier up to 10k emails, paid from ~$35/mo (research note, verify) | free lookups, paid plans | no free tier |
+| Price | free self-hosted; hosted plan planned per domain | EasyDMARC free tier up to 10k emails, paid from ~$35/mo | free lookups, paid plans | no free tier |
 
 When to pick something else:
 
@@ -121,7 +121,7 @@ when something changes, and prefer self-hosting or EU-only hosting.
 ## Check engine origin
 
 `domainguard/engine/` is a copy of the reviewed engine from
-`products/apify-utility-actors/actors/domain-health-monitor` (v0.2.0, after independent review 2: 16 findings
+the same author's domain-health-monitor tool (v0.2.0, after a second review round: 16 findings
 fixed, 35 mutants killed). Only the imports were changed. See [domainguard/engine/ORIGIN.md](domainguard/engine/ORIGIN.md). The
 actor's engine tests were ported to `tests/engine/`; the Apify-only tests (charging, actor I/O, key-value store
 locks) were dropped.

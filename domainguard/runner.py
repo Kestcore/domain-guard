@@ -58,8 +58,7 @@ def live_probes(cfg: dict) -> Probes:
                fetcher=Fetcher(agent_token="DomainGuard", version=__version__, timeout=float(cfg["timeoutSecs"])),
                ip_resolver=default_resolver)
     p.fetcher.min_delay = cfg["perHostDelayMs"] / 1000
-    # FOUNDER: put the public project URL here once the repository exists
-    p.fetcher.user_agent = f"Mozilla/5.0 (compatible; DomainGuard/{__version__}; self-hosted monitor)"
+    p.fetcher.user_agent = f"Mozilla/5.0 (compatible; DomainGuard/{__version__}; +https://github.com/Kestcore/domain-guard)"
     return p
 
 
