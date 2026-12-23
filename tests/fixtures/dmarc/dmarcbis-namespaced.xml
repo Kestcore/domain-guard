@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback xmlns="urn:ietf:params:xml:ns:dmarc-2.0">
+  <version>1.0</version>
+  <report_metadata><org_name>Example Receiver</org_name><report_id>bis-1</report_id>
+    <date_range><begin>1760400000</begin><end>1760486399</end></date_range></report_metadata>
+  <policy_published><domain>example.com</domain><p>reject</p><adkim>s</adkim></policy_published>
+  <record>
+    <row><source_ip>198.51.100.7</source_ip><count>7</count>
+      <policy_evaluated><disposition>reject</disposition><dkim>fail</dkim><spf>fail</spf></policy_evaluated></row>
+    <identifiers><header_from>example.com</header_from></identifiers>
+    <auth_results><dkim><domain>mail.example.com</domain><result>pass</result></dkim></auth_results>
+  </record>
+</feedback>

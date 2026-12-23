@@ -1,0 +1,32 @@
+# Copy to domainguard.toml. Secrets are NEVER written here: keys ending in _env name environment variables.
+db = "/data/domainguard.sqlite3"
+
+[checks]
+dnsResolver = "system"        # system | cloudflare | google
+certWarnDays = 21
+domainWarnDays = 30
+timeoutSecs = 15
+perHostDelayMs = 1000
+
+[schedule]
+interval_hours = 24
+dmarc_interval_minutes = 60
+
+[dmarc]
+dir = "/dmarc-inbox"          # drop .xml/.gz/.zip/.eml aggregate reports here
+# default_workspace = "Main"  # single-tenant: keep reports for domains no workspace monitors (else dropped)
+
+# [imap]                      # or read the rua mailbox directly (IMAPS, port 993)
+# host = "imap.example.eu"
+# user = "dmarc-rua@example.eu"
+# password_env = "DOMAINGUARD_IMAP_PASSWORD"
+# folder = "INBOX"
+# processed_folder = "Processed"
+# quarantine_folder = "Quarantine"   # unprocessable messages (else flagged \\Seen)
+
+# [smtp]
+# host = "smtp.example.eu"
+# port = 587
+# user = "alerts@example.eu"
+# password_env = "DOMAINGUARD_SMTP_PASSWORD"
+# sender = "alerts@example.eu"

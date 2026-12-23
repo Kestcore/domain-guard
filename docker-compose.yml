@@ -1,0 +1,30 @@
+# Self-hosting: web dashboard + scheduler sharing one SQLite volume.
+# Before `docker compose up`:
+#   cp domainguard.example.toml domainguard.toml   # mounted read-only at /config/domainguard.toml in both services
+#   mkdir -p dmarc-inbox                            # optional: drop report files here ([dmarc] dir = "/dmarc-inbox")
+#   printf 'DOMAINGUARD_SMTP_PASSWORD=...\n' > .env  # secrets only in .env (git-ignored), never in the TOML
+# If domainguard.toml does not exist, Docker creates an empty DIRECTORY with that name and startup fails.
+# Put a TLS-terminating reverse proxy (Caddy, Traefik, nginx) in front of `web`; cookies are Secure by default.
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:8000"]      # only reachable through your reverse proxy
+    volumes: ["dg-data:/data", "./domainguard.toml:/config/domainguard.toml:ro"]
+    environment:
+      DOMAINGUARD_CONFIG: /config/domainguard.toml
+  scheduler:
+    build: .
+    restart: unless-stopped
+    command: ["domainguard", "schedule"]
+    volumes: ["dg-data:/data", "./domainguard.toml:/config/domainguard.toml:ro", "./dmarc-inbox:/dmarc-inbox:ro"]
+    environment:
+      DOMAINGUARD_CONFIG: /config/domainguard.toml
+      # secrets: put them in a .env file next to this file (never commit it)
+      DOMAINGUARD_SMTP_PASSWORD: ${DOMAINGUARD_SMTP_PASSWORD:-}
+      DOMAINGUARD_IMAP_PASSWORD: ${DOMAINGUARD_IMAP_PASSWORD:-}
+      SLACK_URL: ${SLACK_URL:-}
+      WEBHOOK_URL: ${WEBHOOK_URL:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+volumes:
+  dg-data: {}

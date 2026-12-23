@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h2>Workspaces</h2>
+<table><tr><th>Client workspace</th></tr>{% for w in workspaces %}<tr><td><a href="/w/{{ w.id }}">{{ w.name }}</a></td></tr>{% else %}<tr><td>No workspace yet.</td></tr>{% endfor %}</table>
+{% if user.is_admin %}<div class="card"><form method="post" action="/workspaces"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>New workspace <input name="name" required maxlength="80"></label> <button>Create</button></form></div>{% endif %}
+{% endblock %}

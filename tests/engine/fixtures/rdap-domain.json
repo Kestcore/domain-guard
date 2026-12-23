@@ -1,0 +1,3 @@
+{"objectClassName": "domain", "ldhName": "EX.COM", "status": ["client transfer prohibited"],
+ "events": [{"eventAction": "registration", "eventDate": "1995-08-14T04:00:00Z"}, {"eventAction": "expiration", "eventDate": "2027-08-13T04:00:00Z"}, {"eventAction": "last update of RDAP database", "eventDate": "2026-10-12T00:00:00Z"}],
+ "entities": [{"objectClassName": "entity", "roles": ["registrant"], "vcardArray": ["vcard", [["fn", {}, "text", "Jane Private Person"], ["email", {}, "text", "jane@private.example"]]]}]}

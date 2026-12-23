@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "domainguard"
+version = "0.1.0"
+description = "Domain and email-authentication health monitor (SPF, DKIM, DMARC, MTA-STS, TLS, expiry) with DMARC report intake"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+  "defusedxml==0.7.1",
+  "fastapi>=0.110,<1",
+  "jinja2>=3.1,<4",
+  "python-multipart>=0.0.9",
+  "uvicorn>=0.29,<1",
+]
+
+[project.optional-dependencies]
+pdf = ["weasyprint>=62"]          # needs Pango system libraries; see README
+test = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+domainguard = "domainguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["domainguard*"]
+
+[tool.setuptools.package-data]
+domainguard = ["web/templates/*.html", "web/static/*.css", "engine/ORIGIN.md", "data/*.dat"]

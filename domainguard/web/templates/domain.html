@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{{ d.name }}{% endblock %}{% block body %}
+<h2>{{ d.name }} {% if last and last.grade %}<span class="g g{{ last.grade[0] }}">{{ last.grade }}</span> <small>{{ last.score }}/100</small>{% endif %}</h2>
+<p>{% if last %}Last check {{ last.checked_at }}{% if last.status == 'error' %} - <span class="high">could not be checked: {{ last.error }}</span>{% endif %}{% else %}Not checked yet.{% endif %}</p>
+{{ score_svg|safe }}
+<div class="card"><h3>What to fix</h3>{% if fixes %}<table><tr><th>Severity</th><th>Problem</th><th>Fix</th></tr>
+{% for f in fixes %}<tr><td class="{{ f.severity }}">{{ f.severity }}</td><td>{{ f.title }}</td><td>{{ f.fix }}</td></tr>{% endfor %}</table>
+{% else %}<p>Nothing to fix.</p>{% endif %}</div>
+<div class="card"><h3>DMARC aggregate reports (30 days)</h3>{{ dmarc_svg|safe }}
+{% if sources %}<table><tr><th>Source IP</th><th>Messages</th><th>DMARC pass</th><th>DKIM aligned</th><th>SPF aligned</th></tr>
+{% for s in sources %}<tr><td><code>{{ s.source_ip }}</code></td><td>{{ s.total }}</td><td>{{ s.pass }}</td><td>{{ s.dkim_aligned }}</td><td>{{ s.spf_aligned }}</td></tr>{% endfor %}</table>{% endif %}</div>
+<div class="card"><h3>Change timeline</h3><table><tr><th>When</th><th>Severity</th><th>Change</th></tr>
+{% for c in changes %}<tr><td>{{ c.at }}</td><td class="{{ c.severity }}">{{ c.severity }}</td><td>{{ c.message }}</td></tr>{% else %}<tr><td colspan="3">No changes yet (the first check is the baseline).</td></tr>{% endfor %}</table></div>
+<form method="post" action="/w/{{ ws.id }}/d/{{ d.id }}/delete" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Remove domain</button></form>
+{% endblock %}

@@ -1,0 +1,2 @@
+{"description": "Trimmed, hand-built in the shape of https://data.iana.org/rdap/dns.json (RFC 9224)", "publication": "2026-10-01T00:00:00Z", "version": "1.0",
+ "services": [[["com", "net"], ["http://rdap.example-registry.net/rdap/", "https://rdap.example-registry.net/rdap/"]], [["org"], ["https://rdap.org-registry.example/"]]]}

@@ -1,0 +1,23 @@
+From: dmarc-ruf@receiver.example
+To: ruf@example.com
+Subject: Report Domain: example.com
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=feedback-report; boundary="b1"
+
+--b1
+Content-Type: text/plain
+
+This is an authentication failure report.
+--b1
+Content-Type: message/feedback-report
+
+Feedback-Type: auth-failure
+Auth-Failure: dmarc
+Original-Rcpt-To: alice@example.org
+--b1
+Content-Type: text/rfc822-headers
+
+From: ceo@example.com
+To: alice@example.org
+Subject: Invoice
+--b1--

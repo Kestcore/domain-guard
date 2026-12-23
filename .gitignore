@@ -1,0 +1,5 @@
+*.sqlite3*
+.env
+domainguard.toml
+__pycache__/
+dmarc-inbox/

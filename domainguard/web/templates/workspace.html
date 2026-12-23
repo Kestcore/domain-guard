@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}{{ ws.name }}{% endblock %}{% block body %}
+{% if imported %}<p class="msg">Added {{ imported.added }}, already present {{ imported.existing }}, invalid {{ imported.invalid }}{% if imported.over %}, over the workspace limit {{ imported.over }}{% endif %}</p>{% endif %}
+<h2>{{ ws.name }} <small>({{ domains|length }} domains)</small></h2>
+<p><a href="/w/{{ ws.id }}/report">Weekly report (HTML)</a>{% if pdf %} · <a href="/w/{{ ws.id }}/report?format=pdf">PDF</a>{% endif %}</p>
+<table><tr><th>Domain</th><th>Grade</th><th>Score</th><th>Problems</th><th>Warnings</th><th>Last check</th></tr>
+{% for d in domains %}<tr><td><a href="/w/{{ ws.id }}/d/{{ d.id }}">{{ d.name }}</a></td>
+<td>{% if d.grade %}<span class="g g{{ d.grade[0] }}">{{ d.grade }}</span>{% elif d.status == 'error' %}<span class="high">{{ d.error }}</span>{% else %}-{% endif %}</td>
+<td>{{ d.score if d.score is not none else '' }}</td><td class="{{ 'high' if d.critical else '' }}">{{ d.critical }}</td><td>{{ d.warnings }}</td><td>{{ d.checked or 'not yet' }}</td></tr>
+{% else %}<tr><td colspan="6">No domains yet. Add some below.</td></tr>{% endfor %}</table>
+<div class="card"><form method="post" action="/w/{{ ws.id }}/domains"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Add domains (one per line, or paste a CSV with a <code>domain</code> column)<textarea name="domains"></textarea></label>
+<button>Add</button></form></div>
+<h3>Recent changes</h3><table><tr><th>When</th><th>Domain</th><th>Severity</th><th>Change</th></tr>
+{% for c in changes %}<tr><td>{{ c.at }}</td><td>{{ c.domain }}</td><td class="{{ c.severity }}">{{ c.severity }}</td><td>{{ c.message }}</td></tr>
+{% else %}<tr><td colspan="4">No changes recorded.</td></tr>{% endfor %}</table>
+{% endblock %}
